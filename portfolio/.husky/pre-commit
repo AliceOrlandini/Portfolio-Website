@@ -1,3 +1,12 @@
 #!/bin/sh
 cd portfolio 2>/dev/null || cd .
 pnpm exec lint-staged
+
+if git diff --cached --name-only -- pnpm-lock.yaml | grep -q .; then
+	if ! command -v trivy >/dev/null 2>&1; then
+		echo "Trivy is not installed; skipping the informational vulnerability scan."
+	else
+		echo "Running an informational Trivy scan on the modified lockfile..."
+		trivy fs --scanners vuln --exit-code 0 pnpm-lock.yaml || exit $?
+	fi
+fi
