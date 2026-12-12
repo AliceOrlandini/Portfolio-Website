@@ -25,8 +25,13 @@ const InfiniteLogoSlider = ({
           } as React.CSSProperties
         }
       >
-        <div className='flex shrink-0 gap-32 pr-32'>{children}</div>
-        <div className='flex shrink-0 gap-32 pr-32' aria-hidden='true'>
+        <div className='desktop:gap-16 desktop:pr-16 flex shrink-0 gap-10 pr-10'>
+          {children}
+        </div>
+        <div
+          className='desktop:gap-16 desktop:pr-16 flex shrink-0 gap-10 pr-10'
+          inert
+        >
           {children}
         </div>
       </div>

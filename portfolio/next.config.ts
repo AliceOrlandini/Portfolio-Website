@@ -2,10 +2,7 @@ import type { NextConfig } from 'next';
 
 const isDev = process.argv.indexOf('dev') !== -1;
 const isBuild = process.argv.indexOf('build') !== -1;
-if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
-  process.env.VELITE_STARTED = '1';
-  import('velite').then((m) => m.build({ watch: isDev, clean: !isDev }));
-}
+let veliteBuild: Promise<unknown> | undefined;
 
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
@@ -36,4 +33,14 @@ const nextConfig: NextConfig = {
   }
 };
 
-export default nextConfig;
+export default async function config(): Promise<NextConfig> {
+  if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
+    process.env.VELITE_STARTED = '1';
+    veliteBuild = import('velite').then(({ build }) =>
+      build({ watch: isDev, clean: !isDev })
+    );
+  }
+
+  await veliteBuild;
+  return nextConfig;
+}
