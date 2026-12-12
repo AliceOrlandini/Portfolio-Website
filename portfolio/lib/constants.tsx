@@ -6,37 +6,56 @@ export const NAVBAR_ITEMS = [
 ];
 
 export const TECNOLOGIES_ITEMS = [
+  { title: 'Docker', icon: 'docker-logo', link: 'https://www.docker.com/' },
   {
-    id: 1,
-    title: 'Next.js',
-    icon: 'nextjs-logo',
-    link: 'https://nextjs.org/'
+    title: 'Kubernetes',
+    icon: 'kubernetes-logo',
+    link: 'https://kubernetes.io/'
+  },
+  { title: 'Helm', icon: 'helm-logo', link: 'https://helm.sh/' },
+  {
+    title: 'Argo CD',
+    icon: 'argocd-logo',
+    link: 'https://argo-cd.readthedocs.io/en/stable/'
+  },
+  { title: 'Pulumi', icon: 'pulumi-logo', link: 'https://www.pulumi.com/' },
+  {
+    title: 'GitHub Actions',
+    icon: 'githubactions-logo',
+    link: 'https://github.com/features/actions'
   },
   {
-    id: 2,
+    title: 'Prometheus',
+    icon: 'prometheus-logo',
+    link: 'https://prometheus.io/'
+  },
+  { title: 'Grafana', icon: 'grafana-logo', link: 'https://grafana.com/' },
+  { title: 'Go', icon: 'go-logo', link: 'https://go.dev/' },
+  { title: 'Python', icon: 'python-logo', link: 'https://www.python.org/' },
+  {
+    title: 'PostgreSQL',
+    icon: 'postgresql-logo',
+    link: 'https://www.postgresql.org/'
+  },
+  { title: 'MongoDB', icon: 'mongodb-logo', link: 'https://www.mongodb.com/' },
+  { title: 'Redis', icon: 'redis-logo', link: 'https://redis.io/' },
+  {
+    title: 'InfluxDB',
+    icon: 'influxdb-logo',
+    link: 'https://www.influxdata.com/products/influxdb/'
+  },
+  { title: 'Next.js', icon: 'nextjs-logo', link: 'https://nextjs.org/' },
+  {
+    title: 'TypeScript',
+    icon: 'typescript-logo',
+    link: 'https://www.typescriptlang.org/'
+  },
+  {
     title: 'Tailwind CSS',
     icon: 'tailwindcss-logo',
     link: 'https://tailwindcss.com/'
-  },
-  {
-    id: 3,
-    title: 'Supabase',
-    icon: 'supabase-logo',
-    link: 'https://supabase.com/'
-  },
-  {
-    id: 4,
-    title: 'Bunny CDN',
-    icon: 'bunnycdn-logo',
-    link: 'https://bunny.net/'
-  },
-  {
-    id: 5,
-    title: 'Firebase',
-    icon: 'firebase-logo',
-    link: 'https://firebase.com/'
   }
-];
+] as const;
 
 export const FEATURES_ITEMS = [
   {
