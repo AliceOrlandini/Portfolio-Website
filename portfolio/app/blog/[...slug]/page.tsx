@@ -1,3 +1,4 @@
+import 'katex/dist/katex.min.css';
 import { posts } from '#site/content';
 import FAQ from '@/components/faq';
 import { MDXContent } from '@/components/mdx-components';
