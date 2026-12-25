@@ -6,6 +6,13 @@
   animation: word-out 0.5s ease-in forwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .wordIn,
+  .wordOut {
+    animation: none;
+  }
+}
+
 @keyframes word-in {
   0% {
     opacity: 0;

@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import FlipWordsClient from '@/components/flip-words-client';
+import { FlipWords } from '@/components/ui/flip-words';
 import { Button } from '@/components/ui/button';
 import { MoveRight } from 'lucide-react';
 import BirdsImage from '@/public/assets/birds/birds.png';
-import HeroImage from '@/public/assets/hero/hero-1024.png';
+import HeroImage from '@/public/assets/hero/hero-1024.webp';
 
 export default function Hero() {
   return (
@@ -12,8 +12,7 @@ export default function Hero() {
       <div className='relative'>
         <Image
           src={BirdsImage}
-          alt='Birds'
-          priority
+          alt=''
           className='tablet:w-28 desktop:-top-10 tablet:left-72 absolute -top-14 left-48 -z-10 w-20'
         />
       </div>
@@ -23,7 +22,7 @@ export default function Hero() {
             Ciao sono Alice! In questo blog parlo
             <br />
             di{' '}
-            <FlipWordsClient
+            <FlipWords
               className='-z-10 max-w-screen'
               words={['Informatica', 'Ripetizioni', 'Tecnologie', 'Esperienze']}
             />
@@ -44,8 +43,9 @@ export default function Hero() {
           <Image
             src={HeroImage}
             alt="Alice Orlandini con una corona d'alloro e il suo un cane a Lucca"
-            priority
-            sizes='(max-width: 768px) 70vw, (max-width: 1024px) 33.33vw, 50vw'
+            preload
+            fetchPriority='high'
+            sizes='(min-width: 1280px) calc(50vw - 136px), (min-width: 768px) calc(41.6667vw - 42.6667px), calc(100vw - 80px)'
             className='h-auto w-full drop-shadow-md'
           />
         </div>

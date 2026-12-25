@@ -29,7 +29,14 @@ faqs:
 
 C'è un piccolo dettaglio che decide il mio umore ogni mattina ed è situato in Via della Madonnina a Capannori: **il passaggio a livello** lungo la linea Firenze-Lucca-Viareggio.
 
-![Passaggio a livello a Tassignano](/assets/prevedere-passaggio-a-livello/passaggio-a-livello.webp)
+<Image
+  src='/assets/prevedere-passaggio-a-livello/passaggio-a-livello.webp'
+  alt='Passaggio a livello a Tassignano'
+  width={3021}
+  height={2468}
+  sizes='(max-width: 712px) calc(100vw - 40px), 672px'
+  className='mx-auto mt-6 h-auto rounded-md shadow-md'
+/>
 
 Per settimane ho provato a partire di casa ad orari diversi: ho provato alle 7:35: **chiuso**. Poi alle 7:40: **chiuso**. Fino al tentativo disperato delle 7:45: ovviamente **chiuso**.
 
@@ -88,7 +95,14 @@ Niente database cloud, niente Firebase e soprattutto zero server da mantenere (e
 Per la persistenza dei dati ho usato **SwiftData**: tutti i dati e gli orari registrati restano in locale sul dispositivo.
 E per le analisi avanzate? Ho inserito un tasto nell'app che genera un dump del DB per inviarmelo via AirDrop sul Mac e studiarmelo comodamente in Python.
 
-![Importa ed esporta snapshot del database](/assets/prevedere-passaggio-a-livello/importa-esporta.webp)
+<Image
+  src='/assets/prevedere-passaggio-a-livello/importa-esporta.webp'
+  alt='Importa ed esporta snapshot del database'
+  width={1179}
+  height={1512}
+  sizes='(max-width: 712px) calc(100vw - 40px), 672px'
+  className='mx-auto mt-6 h-auto rounded-md shadow-md'
+/>
 
 ### Snapshots automatizzati delle API
 
@@ -96,7 +110,14 @@ Ogni 60 secondi l'app effettua in background una chiamata asincrona alle API di 
 
 Salvo tutto ciò che c'è a disposizione: numeri di treno, ritardi, anticipi, direzioni e orari di passaggio teorici ed effettivi.
 
-![Stato dei treni (tabellone Viaggiatreno)](/assets/prevedere-passaggio-a-livello/stato-treno.png)
+<Image
+  src='/assets/prevedere-passaggio-a-livello/stato-treno.webp'
+  alt='Stato dei treni (tabellone Viaggiatreno)'
+  width={1179}
+  height={2106}
+  sizes='(max-width: 712px) calc(100vw - 40px), 672px'
+  className='mx-auto mt-6 h-auto rounded-md shadow-md'
+/>
 
 ### Predizione locale
 
@@ -111,7 +132,14 @@ Questo è un punto importante. Se sto guidando, non posso mettermi a _spippolare
 
 In questo modo non stacco mai le mani dal volante ed è tutto è perfettamente sicuro.
 
-![Interazione Siri per registrare lo stato del passaggio a livello](/assets/prevedere-passaggio-a-livello/siri-aperto.webp)
+<Image
+  src='/assets/prevedere-passaggio-a-livello/siri-aperto.webp'
+  alt='Interazione Siri per registrare lo stato del passaggio a livello'
+  width={1179}
+  height={2556}
+  sizes='(max-width: 712px) calc(100vw - 40px), 672px'
+  className='mx-auto mt-6 h-auto rounded-md shadow-md'
+/>
 
 ## 5. La predizione
 
@@ -119,7 +147,14 @@ La domanda a cui l'app deve rispondere è molto semplice: _"Con che probabilità
 
 Per farlo, l'algoritmo non ragiona su un singolo istante, ma divide il tempo in **9 bucket da 5 minuti**, coprendo un orizzonte temporale complessivo di 45 minuti:
 
-![Divisione in bucket temporali per la predizione](/assets/prevedere-passaggio-a-livello/buckets.webp)
+<Image
+  src='/assets/prevedere-passaggio-a-livello/buckets.webp'
+  alt='Divisione in bucket temporali per la predizione'
+  width={1408}
+  height={768}
+  sizes='(max-width: 712px) calc(100vw - 40px), 672px'
+  className='mx-auto mt-6 h-auto rounded-md shadow-md'
+/>
 
 Per popolare questi bucket e calcolare le probabilità, l'algoritmo combina i due ingredienti discussi precedentemente.
 
@@ -153,13 +188,27 @@ Questo mi permette di confrontare l'intervallo reale con i bucket previsti dall'
 
 Dal punto di vista grafico il risultato finale è questo:
 
-![Card di sintesi con probabilità di chiusura](/assets/prevedere-passaggio-a-livello/predizione.webp)
+<Image
+  src='/assets/prevedere-passaggio-a-livello/predizione.webp'
+  alt='Card di sintesi con probabilità di chiusura'
+  width={1179}
+  height={2076}
+  sizes='(max-width: 712px) calc(100vw - 40px), 672px'
+  className='mx-auto mt-6 h-auto rounded-md shadow-md'
+/>
 
 In alto, una card riassuntiva mostra lo stato di sintesi in tempo reale (in questo caso avvisa di una _"Possibile chiusura 17:19-17:39"_ prevista tra 9 minuti).
 
 La sintesi del flusso è quella riportata in figura.
 
-![Diagramma di flusso del sistema di raccolta dati e predizione](/assets/prevedere-passaggio-a-livello/diagramma-di-flusso.webp)
+<Image
+  src='/assets/prevedere-passaggio-a-livello/diagramma-di-flusso.webp'
+  alt='Diagramma di flusso del sistema di raccolta dati e predizione'
+  width={4543}
+  height={5110}
+  sizes='(max-width: 712px) calc(100vw - 40px), 672px'
+  className='mx-auto mt-6 h-auto rounded-md shadow-md'
+/>
 
 ## 6. Dove sono adesso
 

@@ -12,32 +12,45 @@ export const FlipWords = ({
   duration?: number;
   className?: string;
 }) => {
-  const [index, setIndex] = useState(0);
+  const [step, setStep] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
 
   useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
     const interval = setInterval(() => {
       setIsExiting(true);
-      setTimeout(() => {
-        setIndex((prev) => (prev + 1) % words.length);
+      timeout = setTimeout(() => {
+        setStep((prev) => prev + 1);
         setIsExiting(false);
       }, 500);
     }, duration);
 
-    return () => clearInterval(interval);
-  }, [duration, words.length]);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(timeout);
+    };
+  }, [duration]);
 
   return (
-    <div className={cn('relative inline-block', className)}>
+    <span className={cn('relative inline-grid', className)}>
+      {words.map((word) => (
+        <span
+          key={word}
+          aria-hidden='true'
+          className='invisible col-start-1 row-start-1'
+        >
+          {word}
+        </span>
+      ))}
       <span
-        key={words[index]}
+        key={step}
         className={cn(
-          'inline-block',
-          isExiting ? styles.wordOut : styles.wordIn
+          'col-start-1 row-start-1',
+          isExiting ? styles.wordOut : step > 0 && styles.wordIn
         )}
       >
-        {words[index]}
+        {words[step % words.length]}
       </span>
-    </div>
+    </span>
   );
 };
